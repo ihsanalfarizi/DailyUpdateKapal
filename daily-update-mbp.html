@@ -352,6 +352,24 @@ html body #app>#bawah{display:grid!important;grid-template-columns:repeat(3,1fr)
 #status-simpan.belum{background:#ffd166;color:#2b1700}
 #list summary>b{display:block!important;align-self:center;padding:4px 0!important;font-size:17px!important;font-weight:700;color:#ffd58a!important}
 #list summary>b i.no{margin-right:8px!important;padding-right:0!important;min-width:0!important;width:auto!important;font-style:normal;color:#8fd3e8!important}
+/* tulisan kecil (layar komputer) */
+@media (min-width:641px){
+body{font-size:13px!important}
+#list summary>b{font-size:14px!important}
+#list summary small,#list summary small:not(.rute){font-size:12.5px!important}
+#list label,.cepat .rinci label{font-size:11.5px!important}
+#list input,#list select,#list textarea,#list summary .rinci input,.cepat textarea,.cepat .rinci input{font-size:13px!important}
+#list button,#list .grid button,#list .grid .besar{font-size:12.5px!important}
+input[type=search],#cari{font-size:13px!important}
+#app>#out{font-size:12px!important}
+#list .hasil{font-size:12px!important}
+}
+/* tombol armada mencolok */
+#armada button.tab{background:#fff!important;color:#0b2a40!important;border:2px solid #ffb13d!important;font-weight:800!important;opacity:1!important}
+#armada button.tab.p{background:linear-gradient(135deg,#ffd166,#ff9f43)!important;color:#2b1700!important;border-color:#fff!important;box-shadow:0 0 0 2px #ff9f43,0 4px 12px #0008!important}
+/* pratinjau rapi */
+#list .hasil strong{font-weight:800;color:#ffd58a}
+#list .hasil{line-height:1.7!important;padding:14px 18px!important}
 </style>
 </head>
 <body>
@@ -502,13 +520,13 @@ function filter(){const q=$('cari').value.toLowerCase();[...$('list').children].
 const BLN='JANUARI FEBRUARI MARET APRIL MEI JUNI JULI AGUSTUS SEPTEMBER OKTOBER NOVEMBER DESEMBER'.split(' ');
 function laporan(){
   const [y,m,d]=$('tgl').value.split('-');
-  const head=`Daily Update PT. ${cur==='pism'?'PISM':'MBP'}\n${d?`${+d} ${BLN[m-1]} ${y}`:''}\n\n`;
+  const head=`*DAILY UPDATE PT. ${cur==='pism'?'PISM':'MBP'}*\n${d?`${+d} ${BLN[m-1]} ${y}`:''}\n\n`;
   return head+data.map((r,i)=>{
     const [,mm,dd]=r.tgl.split('-');
     const when=[dd?`${+dd} ${BLN[mm-1].slice(0,3)}`:'',r.jam?r.jam.replace(':','.')+' hrs':''].join(' ').trim();
-    let t=`${i+1}. *${r.kapal}* ${r.kapten?' // '+r.kapten:''}\nPOL: ${r.pol}\nPOD: ${r.pod}${r.si?' / '+r.si:''}`;
+    let t=`${i+1}. *${r.kapal}*${r.kapten?' // '+r.kapten:''}\nPOL: ${r.pol}\nPOD: ${r.pod}${r.si?' / '+r.si:''}`;
     if(r.cargo)t+=`\nTotal cargo: *${r.cargo}*`;
-    t+=`\n- Posisi: ${when}: ${r.posisi}`;
+    t+=`\n- Posisi: ${when}:\n${r.posisi}`;
     if(r.npol||r.npod)t+='\n'+['NEXT TRIP',`POL: ${r.npol}`,`POD: ${r.npod}`].map(x=>`_${x.trim()}_`).join('\n');
     return t;
   }).join('\n\n\n');
@@ -736,7 +754,7 @@ function terapkan(d,teks){
   if(v!==undefined){const si=v.match(/\s*\/\s*((?:SI?)?\d{3,}[A-Z]?\d*)\s*$/);r.si=si?si[1]:'';r.pod=si?v.slice(0,si.index):v}
   v=ambil(/^Total cargo:[ \t]*\*?([^*\n]*)\*?/m);
   if(v!==undefined)r.cargo=v.trim();else if(!/^Total/m.test(s))r.cargo='';
-  m=s.match(/^- Posisi:[ \t]*(?:(\d{1,2}) ([A-Z]{3}))?[ \t]*(?:(\d{1,2})[.:](\d{2}) hrs)?[ \t]*:?[ \t]*([\s\S]*?)(?=\nNEXT TRIP|$)/m);
+  m=s.match(/^- Posisi:[ \t]*(?:(\d{1,2}) ([A-Z]{3}))?[ \t]*(?:(\d{1,2})[.:](\d{2}) hrs)?[ \t]*:?[ \t]*([\s\S]*?)(?=\nNEXT TRIP|$(?![\s\S]))/m);
   if(m){
     const b=BL.indexOf(m[2]);
     if(b>=0&&+m[1]>=1&&+m[1]<=31)r.tgl=`${(r.tgl||$('tgl').value).slice(0,4)}-${pad(b+1)}-${pad(+m[1])}`;
@@ -762,7 +780,7 @@ function kotakMiring(){
   const h=el('div',{className:'hasil',spellcheck:false,ariaLabel:'Teks laporan, bisa diubah'});
   h.setAttribute('contenteditable','plaintext-only');h.setAttribute('role','textbox');
   Object.defineProperty(h,'value',{get:()=>h.innerText,set(t){
-    h.replaceChildren(...t.split(/^(_(?:NEXT TRIP|POL:|POD:).*_)$/m).map((x,i)=>i%2?el('i',{},el('u',{textContent:'_'}),x.slice(1,-1),el('u',{textContent:'_'})):x));
+    h.replaceChildren(...t.split(/(^_(?:NEXT TRIP|POL:|POD:).*_$|\*[^*\n]+\*)/m).map((x,i)=>i%2?el(x[0]==='*'?'strong':'i',{},el('u',{textContent:x[0]}),x.slice(1,-1),el('u',{textContent:x[0]})):x));
   }});
   return h;
 }
