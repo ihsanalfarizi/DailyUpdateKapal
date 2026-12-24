@@ -1114,5 +1114,33 @@ document.getElementById('batalwa').onclick=()=>dlg.close();
 document.getElementById('jadiwa').onclick=()=>{window.open('https://wa.me/?text='+encodeURIComponent(susun()),'_blank');dlg.close()};
 })();
 </script>
+<style>
+html.kustom{--tua:color-mix(in srgb,var(--pilih) 50%,#000);--sedang:color-mix(in srgb,var(--pilih) 75%,#000)}
+html.kustom body,html.kustom body:has(#app.pism){background-image:linear-gradient(165deg,var(--pilih),var(--sedang) 45%,var(--tua))!important;background-color:var(--sedang)!important}
+html.kustom body #app,html.kustom body #app.pism{--card:var(--sedang)!important;--bg:var(--tua)!important}
+html.kustom body #app>aside,html.kustom body #pilihwa{background:linear-gradient(100deg,var(--tua),var(--sedang))!important}
+html.kustom body #app #list details,html.kustom body #app #list details.sudah,html.kustom body .cards a,html.kustom body .cards a.r{background:color-mix(in srgb,var(--sedang) 85%,transparent)!important}
+html.kustom body #app>aside #wa,html.kustom body #app #armada button.tab.p{color:var(--tua)!important}
+#palet{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:16px;padding:10px 16px;border-radius:16px;background:#000a;color:#fff;position:relative;z-index:2}
+#palet button,#palet input{width:34px!important;height:34px!important;min-height:0!important;padding:0!important;border:2px solid #fff!important;border-radius:50%!important;cursor:pointer;background-color:transparent}
+#palet #asli{width:auto!important;border-radius:10px!important;padding:0 12px!important;color:#fff}
+</style>
+<script>
+(()=>{
+const K='warnaTema',akar=document.documentElement;
+const pasang=()=>{let w=null;try{w=localStorage.getItem(K)}catch(e){}
+  akar.classList.toggle('kustom',!!w);if(w)akar.style.setProperty('--pilih',w)};
+pasang();addEventListener('pageshow',pasang);addEventListener('storage',pasang);
+const home=document.getElementById('home');if(!home)return;
+const kotak=document.createElement('div');kotak.id='palet';kotak.innerHTML='<span>Warna tampilan</span>';
+const pilih=w=>{try{w?localStorage.setItem(K,w):localStorage.removeItem(K)}catch(e){}
+  akar.classList.toggle('kustom',!!w);if(w)akar.style.setProperty('--pilih',w)};
+for(const [w,nama] of [['#253d92','Biru logo'],['#1f6f68','Teal'],['#3f6b47','Hijau'],['#7a2f45','Merah anggur'],['#5b3f86','Ungu'],['#4a5563','Abu']]){
+  const b=document.createElement('button');b.type='button';b.title=b.ariaLabel=nama;b.style.setProperty('background',w,'important');b.onclick=()=>pilih(w);kotak.append(b)}
+const bebas=document.createElement('input');bebas.type='color';bebas.title=bebas.ariaLabel='Pilih warna sendiri';bebas.value='#253d92';bebas.oninput=()=>pilih(bebas.value);
+const asli=document.createElement('button');asli.type='button';asli.id='asli';asli.textContent='Reset';asli.onclick=()=>pilih(null);
+kotak.append(bebas,asli);home.append(kotak);
+})();
+</script>
 </body>
 </html>

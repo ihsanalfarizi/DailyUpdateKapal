@@ -170,10 +170,10 @@ button:hover,#list details:hover{transform:none!important;filter:brightness(1.1)
 input:focus,textarea:focus,select:focus,:focus-visible{outline:2px solid var(--sea);outline-offset:1px}
 body{background-image:linear-gradient(165deg,#2f52b5,#253d92 45%,#1a2b6b)!important;background-attachment:fixed!important}
 body:has(#app.pism){background-image:linear-gradient(165deg,#2f52b5,#253d92 45%,#1a2b6b)!important}
-body:before{opacity:.7!important;filter:saturate(1.1)}
-main h1,main h1#judul,#list details,aside{background:color-mix(in srgb,var(--card) 84%,transparent)!important;backdrop-filter:blur(6px)}
+body:before{opacity:1!important;filter:saturate(1.2) brightness(1.15)}
+main h1,main h1#judul,#list details,aside{background:color-mix(in srgb,var(--card) 70%,transparent)!important;backdrop-filter:blur(2px)}
 #list details.sudah{background:#24604ae0!important}
-.cards a{background:#2a4499d9!important}.cards a.r{background:#2a4499d9!important}
+.cards a{background:#2a4499b3!important}.cards a.r{background:#2a4499b3!important}
 #home h1,#home p{text-shadow:0 1px 8px #000a!important}
 main h1,main h1#judul,#home h1{font-family:Fraunces,Georgia,serif!important;font-weight:600!important;letter-spacing:.01em}
 main h1,main h1#judul{border-bottom:2px solid var(--sea)!important;border-radius:14px!important}
@@ -186,6 +186,76 @@ input,textarea,select{border-radius:10px!important}
 #list details.sudah .cek{background:#22a85a!important;border-color:#8ee6b0!important;color:#fff!important}
 #total{background:linear-gradient(#35c46f,#35c46f) 0 100%/var(--p,0%) 5px no-repeat,var(--card)!important}
 input[type=checkbox],input[type=radio]{accent-color:#22a85a}
+summary .no{color:#fff!important;font-weight:800;font-size:1.3rem}
+#list mark{background:#ffd23f!important;color:#14214d!important;font-size:1.35em;font-weight:800;padding:1px 9px;border-radius:8px}
+#list summary .no{background:transparent!important;color:#fff!important;font-weight:800!important;font-size:1.2em}
+#list summary b mark{background:#ffd54a!important;color:#14215a!important;font-weight:800;font-size:1.1em;padding:1px 8px;border-radius:6px}
+body #app #list summary>b,body #app #list .hasil strong,body #app #list .grid label.next{color:#fff!important}
+body #app #list summary .no{color:#fff!important}
+body #app #list summary b mark{background:#fff!important;color:#14255f!important}
+body #app #list details,body #app #list details.sudah{background:#16265ee0!important;border-color:#ffffff2b!important}
+body #app #list details.sudah{border-left-color:#22a85a!important}
+body #app #armada button.tab{background:transparent!important;color:#fff!important;border:1px solid #ffffff66!important;box-shadow:none!important}
+body #app #armada button.tab.p{background:#fff!important;color:#14255f!important}
+body #app>aside a.kembali{background:#fff!important;color:#14255f!important}
+body #app>aside{background:#14225af5!important;border:0!important;border-bottom:1px solid #ffffff26!important;backdrop-filter:blur(10px)}
+body #app>aside .nama{font-family:Fraunces,Georgia,serif!important;font-weight:600!important;letter-spacing:.02em!important}
+body #app>aside button,body #app>aside input,body #app>aside a.kembali{height:40px!important;min-height:40px!important;box-sizing:border-box!important;border-radius:999px!important;font-size:14px!important}
+body #app>aside button{background:#ffffff14!important;border:1px solid transparent!important;color:#fff!important;font-weight:700!important;padding-left:18px!important;padding-right:18px!important}
+body #app>aside button:hover{background:#ffffff2b!important}
+body #app>aside input{background:#ffffff0f!important;border:1px solid #ffffff2b!important;color:#fff!important;padding:0 14px!important}
+body #app>aside a.kembali{background:transparent!important;color:#fff!important;border:1px solid #ffffff66!important;padding:0 16px!important}
+body #app>aside #wa{background:#fff!important;color:#14225a!important}
+body #app>aside{margin:8px 10px 0!important;top:8px!important;width:auto!important;padding:10px 14px!important;gap:10px!important;align-items:center!important;border-radius:18px!important;border:1px solid #ffffff2b!important;background:linear-gradient(100deg,#101b4af7,#253d92f2)!important}
+body #app>aside img{width:42px!important;height:42px!important;background:#fff!important;border:2px solid #63cbf2!important;border-radius:50%!important}
+body #app>aside .nama{font-size:20px!important;margin-right:auto!important;text-align:left!important}
+body #app>aside input{border-radius:12px!important}
+body #app>aside button,body #app>aside a.kembali{border-radius:12px!important}
+body #app>aside a.kembali::before{content:"⇄  "}
+body #app>aside #add::before{content:"＋  "}
+body #app>aside #all::before{content:"✓  "}
+body #app>aside #wa::before{content:"➤  "}
+body #list .cepat .chip{display:none!important}
 </style>
+<script>
+for(const id of ['undo','redo']){const b=document.getElementById(id);if(b)b.addEventListener('click',()=>{
+  const x=scrollX,y=scrollY;
+  const gulung=[...document.querySelectorAll('*')].filter(e=>e.scrollTop).map(e=>[e,e.scrollTop]);
+  const nama=d=>d._r&&d._r.kapal;
+  const buka=[...document.querySelectorAll('#list details[open]')].map(nama);
+  setTimeout(()=>{
+    document.querySelectorAll('#list details').forEach(d=>{if(buka.includes(nama(d)))d.open=true});
+    gulung.forEach(([e,t])=>e.scrollTop=t);scrollTo({left:x,top:y,behavior:'instant'});
+  },0);
+},true)}
+</script>
+<style>
+html.kustom{--tua:color-mix(in srgb,var(--pilih) 50%,#000);--sedang:color-mix(in srgb,var(--pilih) 75%,#000)}
+html.kustom body,html.kustom body:has(#app.pism){background-image:linear-gradient(165deg,var(--pilih),var(--sedang) 45%,var(--tua))!important;background-color:var(--sedang)!important}
+html.kustom body #app,html.kustom body #app.pism{--card:var(--sedang)!important;--bg:var(--tua)!important}
+html.kustom body #app>aside,html.kustom body #pilihwa{background:linear-gradient(100deg,var(--tua),var(--sedang))!important}
+html.kustom body #app #list details,html.kustom body #app #list details.sudah,html.kustom body .cards a,html.kustom body .cards a.r{background:color-mix(in srgb,var(--sedang) 85%,transparent)!important}
+html.kustom body #app>aside #wa,html.kustom body #app #armada button.tab.p{color:var(--tua)!important}
+#palet{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:16px;padding:10px 16px;border-radius:16px;background:#000a;color:#fff;position:relative;z-index:2}
+#palet button,#palet input{width:34px!important;height:34px!important;min-height:0!important;padding:0!important;border:2px solid #fff!important;border-radius:50%!important;cursor:pointer;background-color:transparent}
+#palet #asli{width:auto!important;border-radius:10px!important;padding:0 12px!important;color:#fff}
+</style>
+<script>
+(()=>{
+const K='warnaTema',akar=document.documentElement;
+const pasang=()=>{let w=null;try{w=localStorage.getItem(K)}catch(e){}
+  akar.classList.toggle('kustom',!!w);if(w)akar.style.setProperty('--pilih',w)};
+pasang();addEventListener('pageshow',pasang);addEventListener('storage',pasang);
+const home=document.getElementById('home');if(!home)return;
+const kotak=document.createElement('div');kotak.id='palet';kotak.innerHTML='<span>Warna tampilan</span>';
+const pilih=w=>{try{w?localStorage.setItem(K,w):localStorage.removeItem(K)}catch(e){}
+  akar.classList.toggle('kustom',!!w);if(w)akar.style.setProperty('--pilih',w)};
+for(const [w,nama] of [['#253d92','Biru logo'],['#1f6f68','Teal'],['#3f6b47','Hijau'],['#7a2f45','Merah anggur'],['#5b3f86','Ungu'],['#4a5563','Abu']]){
+  const b=document.createElement('button');b.type='button';b.title=b.ariaLabel=nama;b.style.setProperty('background',w,'important');b.onclick=()=>pilih(w);kotak.append(b)}
+const bebas=document.createElement('input');bebas.type='color';bebas.title=bebas.ariaLabel='Pilih warna sendiri';bebas.value='#253d92';bebas.oninput=()=>pilih(bebas.value);
+const asli=document.createElement('button');asli.type='button';asli.id='asli';asli.textContent='Reset';asli.onclick=()=>pilih(null);
+kotak.append(bebas,asli);home.append(kotak);
+})();
+</script>
 </body>
 </html>
