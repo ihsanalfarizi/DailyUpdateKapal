@@ -425,6 +425,7 @@ input[type=search],#cari{font-size:13px!important}
 <textarea id="htext" readonly aria-label="Teks riwayat"></textarea>
 </details>
 </main>
+<script>/* pencatat perapi kartu */window.rapi=[];(()=>{const a=window.setInterval;window.setInterval=(f,t,...x)=>{if(t<=500)rapi.push(f);return a(f,t,...x)}})();</script>
 <script>
 const KEYS=['kapal','kapten','pol','pod','cargo','tgl','jam','posisi','npol','npod'];
 const M='Selesai muat, ',D='2026-12-21';
@@ -689,7 +690,6 @@ const STATUS=[['Tunggu passing turun','Selesai muat, berlabuh area ',', menunggu
 ['Tunggu discharge','Selesai muat, berlabuh area ',', menunggu info discharge'],
 ['Commence discharge','Selesai muat, inpost at ',', commence discharge'],
 ['Full away','Selesai muat, full away ','']];
-const URUT=['kapal','kapten','pol','pod','si','cargo','ket','tgl','jam','posisi','npol','npod','nsi'];
 let jeda=0;
 const tulis=()=>{clearTimeout(jeda);jeda=0;if(!save()||!catat())note('Belum tersimpan. Isi tanggal laporan dulu.')};
 const nanti=()=>{clearTimeout(jeda);jeda=setTimeout(tulis,700)};
@@ -1144,5 +1144,71 @@ const asli=document.createElement('button');asli.type='button';asli.id='asli';as
 kotak.append(bebas,asli);home.append(kotak);
 })();
 </script>
+<style>
+#list summary{position:relative}
+@media(min-width:760px){body #app #list summary{flex-wrap:wrap!important}body #app #list summary>b{flex:0 0 100%!important}}
+#list .pw button.merah{width:30px!important;height:30px!important;min-height:0!important;padding:0!important;border:2px solid #fff!important;border-radius:50%!important;background:#c62828!important;cursor:pointer}
+.pw .warna::-webkit-color-swatch{opacity:0}.pw .warna::-moz-color-swatch{opacity:0}
+#list .pw input.warna{width:30px!important;height:30px!important;min-height:0!important;margin:0;padding:4px!important;border:2px solid #fff!important;border-radius:50%!important;background:conic-gradient(red,#ff0,#0c0,#0cf,#33f,#f0f,red)!important;cursor:pointer}
+#list .alat .pw.kanan{position:static;align-self:center}
+@media(min-width:760px){body #app #list summary{padding-right:170px!important}}
+body #app #list summary>b.terang,body #app #list summary>b.terang *{color:#111!important;text-shadow:none!important}
+#list .latar{box-sizing:border-box;position:absolute;border-radius:10px;pointer-events:none}
+#list .pw{position:absolute;display:flex;gap:6px;z-index:2}
+#list .pw .asal{width:32px;height:32px;min-height:0;padding:0;border-radius:50%}
+.warna::-webkit-color-swatch-wrapper{padding:0}.warna::-webkit-color-swatch{border:0;border-radius:50%}.warna::-moz-color-swatch{border:0;border-radius:50%}
+#list .pw .asal[hidden]{display:none!important}
+body #app #list summary b mark{background:none!important;color:inherit!important;border:0!important;box-shadow:none!important;padding:0!important}
+</style>
+<script>
+/* warna per kapal */
+(()=>{
+const MERAH='#c62828';
+const URUT=['',MERAH,'#1b7f3b','#1565c0','#e65100'];
+function terapkan(d){
+  const b=d.querySelector('summary>b'),o=d.querySelector('summary'),p=o.querySelector('.pw:not(.kanan)'),l=o.querySelector('.latar');
+  const gaya={padding:'10px 90px 10px 12px','min-height':'52px','box-sizing':'border-box',position:'relative','z-index':'1'};
+  for(const k in gaya)b.style.setProperty(k,gaya[k],'important');
+  const r=document.createRange();r.selectNodeContents(b);
+  const t=[...r.getClientRects()].pop(),k=o.getBoundingClientRect();
+  if(!t)return;
+  const kanan=r.getBoundingClientRect().right-k.left-o.clientLeft;
+  p.style.left=kanan+10+'px';
+  p.style.top=t.top-k.top-o.clientTop+(t.height-p.offsetHeight)/2+'px';
+  const w=d._r.warna;
+  const n=w?parseInt(w.slice(1),16):0;
+  b.classList.toggle('terang',!!w&&.299*(n>>16)+.587*(n>>8&255)+.114*(n&255)>150);
+  const terang=b.classList.contains('terang');
+  l.style.border=w?(terang?'3px solid #2979ff':'2px solid #fff'):'0';
+  for(const e of [p.querySelector('.merah'),o.querySelector('.warna')])e.style.setProperty('border',terang?'3px solid #2979ff':'2px solid #fff','important');
+  for(const e of [p.querySelector('.merah'),o.querySelector('.warna')])
+    w?e.style.setProperty('background',w,'important'):e.style.removeProperty('background');
+  Object.assign(l.style,{left:b.offsetLeft+'px',top:b.offsetTop+'px',height:b.offsetHeight+'px',width:kanan+10+p.offsetWidth+10-b.offsetLeft+'px',background:w?'color-mix(in srgb,'+w+' 90%,#000)':'none'});
+}
+function pasang(){
+  document.querySelectorAll('#list details').forEach(d=>{
+    const s=d.querySelector('summary');
+    let p=s.querySelector('.pw:not(.kanan)');
+    if(!p){
+      const x=el('button',{type:'button',className:'merah',title:'Warnai merah / hapus warna',ariaLabel:'Warnai merah atau hapus warna'});
+      p=el('span',{className:'pw'});p.append(x);s.append(el('span',{className:'latar'}),p);
+      p.onclick=e=>{e.stopPropagation();e.preventDefault()};
+      x.onclick=()=>{if(d._r.warna)delete d._r.warna;else d._r.warna=MERAH;save();terapkan(d)};
+      const c=el('input',{type:'color',className:'warna',title:'Pilih warna lain',ariaLabel:'Pilih warna lain',value:MERAH});
+      const q=el('span',{className:'pw kanan'});q.append(c);s.querySelector('.alat').prepend(q);
+      q.onclick=e=>e.stopPropagation();
+      c.oninput=e=>{e.stopPropagation();d._r.warna=c.value;terapkan(d)};
+      c.onchange=()=>save();
+    }
+    const c=s.querySelector('.warna');
+    if(c!==document.activeElement)c.value=d._r.warna||MERAH;
+    terapkan(d);
+  });
+}
+setInterval(pasang,300);pasang();
+})();
+</script>
+<style>*,*:before,*:after{transition:none!important}button:active,#list details:hover{transform:none!important}</style>
+<script>new MutationObserver(()=>rapi.forEach(f=>f())).observe(document.getElementById('list'),{childList:true});</script>
 </body>
 </html>
