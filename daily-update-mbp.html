@@ -1211,5 +1211,21 @@ setInterval(pasang,300);pasang();
 </script>
 <style>*,*:before,*:after{transition:none!important}button:active,#list details:hover{transform:none!important}</style>
 <script>new MutationObserver(()=>rapi.forEach(f=>f())).observe(document.getElementById('list'),{childList:true});</script>
+<style>
+/* Tanggal & Jam di kanan atas kartu */
+@media (min-width:760px){
+body #app #list summary{display:flex!important;flex-wrap:wrap!important;align-items:center;align-content:flex-start;column-gap:12px;row-gap:8px;padding-right:18px!important}
+body #app #list summary>b{flex:1 1 180px!important;min-width:0}
+body #app #list summary>.cepat{display:contents!important}
+body #app #list summary .rinci{order:0;flex:0 0 clamp(232px,50%,280px);margin:0 0 0 auto!important;column-gap:6px!important}
+body #app #list summary>:not(b){order:1}
+body #app #list summary>.cepat>.rinci{order:0}
+body #app #list summary .judulpos{order:2;flex:1 1 60%;align-self:end;margin:0}
+body #app #list summary>.alat{order:3;position:static!important;transform:none!important;margin:0 0 0 auto!important}
+body #app #list summary .cepat textarea,body #app #list summary .chip{order:4;flex:0 0 100%;box-sizing:border-box;margin-top:0!important}
+body #app #list details.adanext>summary{padding-top:40px!important}
+body #app #list summary .rinci input{padding-left:6px!important;padding-right:4px!important}
+}
+</style>
 </body>
 </html>
